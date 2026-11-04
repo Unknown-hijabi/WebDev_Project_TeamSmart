@@ -70,3 +70,44 @@ p{
     font-family: Arial;
     font-size: 16px;
 }
+
+/*Class selector*/
+.highlight {
+    color: purple;
+    font-weight: bold;
+    background-color: white;
+    padding: 5px;
+}
+
+/*Pseudo-class selector*/
+nav a:hover {
+    color: white;
+    background-color: purple;
+    padding: 5px;
+}
+
+/*Image selector*/
+img {
+    width: 300px;
+    height: auto;
+    border: 3px solid purple;
+    border-radius: 10px;
+}
+
+/*CSS box model*/
+h1 {
+    width: 80%;
+    height: 50px;
+    padding: 15px;
+    margin: 20px auto;
+    border: 3px solid purple;
+}
+
+/*Background image*/
+body{
+    background-image: url("images/background.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
