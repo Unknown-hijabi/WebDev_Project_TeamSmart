@@ -1,0 +1,394 @@
+/*Enchanted Locks - style.css
+Pink palette with Nigerian (green, gold, Ankara stripes)
+and Spanish (terracota, title pattern) touches.
+Shared rules first, then page-specific rules using the 
+body classes .home and .about.*/
+
+:root {
+    --pink: #e91e8c;
+    --pink-soft: #ffe4ef;
+    --magenta: #8e1b5a;
+    --green: #008751; /*Nigerian flag green*/
+    --gold: #f2b134;
+    --terracota: #c8452d; /*Spanish clay and sun */
+    --ink: #3b1228;
+}
+
+/*----Shared: base, fonts, links, footer ----*/
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", serif;
+    margin-top: 0;
+}
+
+a {
+    color: var(--magenta);
+    font-weight: 600;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: white;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+/* HOME PAGE (body.home
+Techniques: sticky flex nav, gradient hero, CSS grid cards, 
+hover lift + box-shadow, flex gallery, striped dividers */
+body.home {
+/*Task 3: background image set in CSS (soft pink overlay makes the text readable)*/
+    background: #fff7fb;
+    background-image:
+        linear-gradient(rgba(255, 247, 251, 0.6), rgba(255, 247, 251, 0.6)),
+            url("../images/background.jpg");
+        background-size: cover; 
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+}
+
+.home nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--magenta);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.home nav ul {
+    justify-content: center;
+    gap: 8px;
+}
+
+.home nav a {
+    display: block;
+    padding: 16px 20px;
+    color: white;
+    transition: background 0.3s, color 0.3s;
+}
+
+.home nav a:hover {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.home header {
+    text-align: center;
+    padding: 70px 20px 40px;
+    color: white;
+    background: linear-gradient(135deg, var(--pink), var(--terracota));
+    
+}
+
+.home header h1 {
+    font-size: 4rem;
+    margin-bottom: 0;
+    text-shadow: 3px 3px 0 var(--magenta);
+}
+
+.home header p {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.8rem;
+    margin: 8px 0 20px;
+}
+
+.home header img {
+border: 6px solid var(--gold);
+border-radius: 16px;
+}
+
+.home main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.home h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--pink);
+}
+
+/*Services as a grid of cards */
+.home #services ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.home #services li {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    border-top: 6px solid var(--green);
+    box-shadow: 0 4px 10px rgba(142, 27, 90, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.home #services li:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(142, 27, 90, 0.3);
+}
+
+/*Ankara-inspired striped divider */
+.home hr {
+    height: 10px;
+    border: 0px;
+    margin: 40px 0;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--pink) 0 12px,
+        var(--gold) 12px 24px,
+        var(--green) 24px 36px
+    );
+}
+
+/*Beauty tips */
+.home article {
+    background: var(--pink-soft);
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    border-radius: 0 20px 0 20px;
+    border-left: 8px solid var(--pink);
+}
+
+.home article h3 {
+    color: var(--magenta);
+    margin-bottom: 4px;
+}
+
+/*Gallery*/
+.home #gallery p {
+    text-align: center;
+}
+
+.home #gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.home #gallery h2,
+.home #gallery p {
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+.home figure {
+    flex: 1 1 250px;
+    max-width: 300px;
+    margin: 0;
+    text-align: center;
+}
+
+.home figure img {
+    width: 100%;
+    border-radius: 50% 50% 14px 14px; /*arch shape like Spanish doorways*/
+    box-shadow: 06px 14px rgba(0, 0, 0, 0.25);
+}
+
+.home figcaption {
+    font-size: 0.8rem;
+    color: var(--magenta);
+}
+
+.home footer {
+    background: var(--magenta);
+    border-top: 8px solid var(--gold);
+}
+
+/* ABOUT PAGE (body.about)
+Techniques: centred pill nav, tile-pattern header,
+circular profile photo, single-column layout with accent
+borders, custom list markers, dotted dividiers */
+body.about {
+    background: var(--pink-soft);
+}
+
+.about nav {
+    background: white;
+    padding: 12px;
+    border-bottom: 4px dotted var(--terracota);
+}
+
+.about nav ul {
+    justify-content: center;
+    gap: 10px;
+}
+
+.about nav a {
+    display: block;
+    padding: 8px 18px;
+    border: 2px solid var(--pink);
+    border-radius: 999px;
+    color: var(--pink);
+    transition: background 0.3s, color 0.3s;
+}
+
+.about nav a:hover {
+    background: var(--pink);
+    color: white;
+}
+
+/*Spanish tile-inspired header pattern */
+.about header {
+    text-align: center;
+    padding: 50px 20px;
+    background: 
+     conic-gradient(from 45deg at 50% 50%,
+       #ffc7de 0 25%, #ffffff 0 50%, #ffc7de 0 75%, #ffffff 0) 0 0 / 40px 40px;
+    border-bottom: 10px solid var(--green);   
+}
+
+.about header h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 10px 30px;
+    font-size: 3rem;
+    color: var(--terracota);
+    background: white;
+    border: 4px double var(--terracota);
+}
+.about header p {
+    font-family: "Dancing Script", cursive;
+    font-size: 1.6rem;
+    margin: 12px 0 0;
+    color: var(--magenta);
+}
+
+.about main {
+    max-width: 760px;
+    margin: 30px auto;
+    padding:  0 20px;
+}
+
+.about section {
+    margin-bottom: 24px;
+    padding: 24p 28px;
+    background: white;
+    border-left: 8px solid var(--green);
+    border-radius: 6px;
+}
+
+.about section:nth-child(even) {
+    border-left-color: var(--gold);
+}
+
+.about h2 {
+    color: var(--terracota);
+    padding-bottom: 8px;
+    border-bottom: 3px dotted var(--pink);
+}
+
+/*Circular profile photo */
+.about section img {
+    display: block;
+    margin: 10px auto 20px;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--pink);
+    outline: 4px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/*Custom list markers */
+.about ul {
+    list-style: "✿ ";
+    padding-left: 30px;
+}
+
+.about ol {
+    list-style-type: upper-roman;
+    padding-left: 30px;
+}
+
+.about li::marker {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.about footer {
+    background: var(--terracota);
+    border-top: 8px solid var(--green);
+}
+
+/*Lab: selectors + box model*/
+/* task 1 - Class selector: pink button (visible on load) */
+.btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: var(--pink);
+    color: white;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+}
+
+/*Task 1 pseudoclass selector: effect when the user hover */
+.btn:hover {
+    background: var(--green);
+    transform: scale(1.08);
+}
+/*Task 1 attribute selector: in page nav links get a gold underline*/
+nav a[href^="#"]{
+    border-bottom: 3px solid var(--gold);
+}
+
+/*TASK 1 ID + descendant + nth-child: every second service card turns pinks */
+.home #services li:nth-child(even) {
+    border-top-color: var(--pink);
+}
+
+/*TASK 1 first of type the first beauty tip stands out in green*/
+.home article:first-of-type {
+    background: #ffd0e5;
+    border-left-color: var(--green);
+}
+
+/*Task 2 box model on the welcome message */
+.welcome-box {
+    width: 80%;
+    max-width: 560px;
+    height: 100px;
+    padding: 20px;
+    margin: 20px auto 30px;
+    border: 4px dashed var(--gold);
+    border-radius: 12px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
