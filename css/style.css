@@ -108,14 +108,14 @@ body.home {
 }
 
 .home header h1 {
-    font-size: 4rem;
+    font-size: 64px;
     margin-bottom: 0;
     text-shadow: 3px 3px 0 var(--magenta);
 }
 
 .home header p {
     font-family: "Dancing Script", cursive;
-    font-size: 1.8rem;
+    font-size: 28.8px;
     margin: 8px 0 20px;
 }
 
@@ -132,7 +132,7 @@ border-radius: 16px;
 
 .home h2 {
     text-align: center;
-    font-size: 2.2rem;
+    font-size: 35.2px;
     color: var(--pink);
 }
 
@@ -214,11 +214,11 @@ border-radius: 16px;
 .home figure img {
     width: 100%;
     border-radius: 50% 50% 14px 14px; /*arch shape like Spanish doorways*/
-    box-shadow: 06px 14px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
 }
 
 .home figcaption {
-    font-size: 0.8rem;
+    font-size: 12.8px;
     color: var(--magenta);
 }
 
@@ -274,14 +274,14 @@ body.about {
     display: inline-block;
     margin: 0;
     padding: 10px 30px;
-    font-size: 3rem;
+    font-size: 48px;
     color: var(--terracota);
     background: white;
     border: 4px double var(--terracota);
 }
 .about header p {
     font-family: "Dancing Script", cursive;
-    font-size: 1.6rem;
+    font-size: 25.6px;
     margin: 12px 0 0;
     color: var(--magenta);
 }
@@ -294,7 +294,7 @@ body.about {
 
 .about section {
     margin-bottom: 24px;
-    padding: 24p 28px;
+    padding: 24px 28px;
     background: white;
     border-left: 8px solid var(--green);
     border-radius: 6px;
@@ -324,7 +324,7 @@ body.about {
 }
 
 /*Custom list markers */
-.about ul {
+.about section ul {
     list-style: "✿ ";
     padding-left: 30px;
 }
@@ -391,4 +391,83 @@ nav a[href^="#"]{
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+/*Accesibility: dyslexia - sans-serif headings, large text, left-aligned */
+h2, h3 {
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    font-size: 18px; 
+}
+
+p, li {
+    text-align: left; /*never justified*/
+}
+
+/*Accesibility: neurodiverse - respect "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+/*Accesibility: colour blindness - underline and bold, not colour alone */
+main p a,
+footer a {
+    text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+/*Accesibility: high contrast button */
+.btn {
+    background: #c2185b;
+}
+
+/*Accesibility: visual impairment - skip link and focus outline */
+.skip-link {
+    position:absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: white;
+    padding: 10px 16px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    left: 10px;
+    top: 10px;
+}
+
+a:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #fff;
+}
+
+.about footer a {
+    color: white;
+}
+
+.about figure {
+    margin: 0;
+}
+
+.about figcaption {
+    text-align: center;
+    font-size: 14.4px;
+    margin-bottom: 20px;
+}
+
+.home header small{
+    display: block;
+    margin-top: 8px;
+    font-size: 14.4px;
 }
