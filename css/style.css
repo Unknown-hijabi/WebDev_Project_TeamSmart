@@ -91,7 +91,7 @@ body.home {
     display: block;
     padding: 16px 20px;
     color: white;
-    transition: background 0.3s, color 0.3s;
+    transition: background-colour 0.3s ease, color 0.3s ease;
 }
 
 .home nav a:hover {
@@ -252,7 +252,7 @@ body.about {
     border: 2px solid var(--pink);
     border-radius: 999px;
     color: var(--pink);
-    transition: background 0.3s, color 0.3s;
+    transition: background-colour 0.3s ease, color 0.3s ease;
 }
 
 .about nav a:hover {
@@ -353,7 +353,7 @@ body.about {
     color: white;
     border-radius: 999px;
     text-decoration: none;
-    transition: background 0.3s, transform 0.3s;
+    transition: background-colour 0.3s ease, transform 0.3s ease;
 }
 
 /*Task 1 pseudoclass selector: effect when the user hover */
@@ -470,4 +470,75 @@ a:focus-visible {
     display: block;
     margin-top: 8px;
     font-size: 14.4px;
+}
+
+.about main {
+    max-width: 760px;
+}
+
+@media (max-width: 599px){
+    nav {
+        flex-direction: column;
+    }
+
+    #home,
+    #services,
+    #about,
+    #gallery,
+    #testimonials,
+    #contact {
+           padding: 1.25rem;
+    }
+
+    #home h2{
+        font-size: 1.6rem;
+    }
+
+    #home img{
+        width: 100%;
+        height: 15rem;
+    }
+
+    .service-card {
+        width: 100%;
+    }
+
+    article,
+    aside {
+        width: 90%;
+        padding: 1rem;
+    }
+
+    article img{
+        width: 100%;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1024px){
+    #home img{
+        width: 85%;
+        height: 20rem;
+    }
+
+    .service-card{
+        width: 40%;
+    }
+
+    article{
+        width: 85%;
+    }
+
+    aside{
+        width: 80%;
+    }
+}
+
+@media (min-width: 1025px){
+    .service-card{
+        width: 22%;
+    }
+
+    header h1{
+        font-size: 2.75rem;
+    }
 }
