@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Enchanted Locks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="contact">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Navigation bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#tips">Beauty Tips</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Contact Us</h1>
+        <p>Let's make some magic together.</p>
+    </header>
+
+    <main id="main-content">
+
+        <p class="intro">Fill in the form below to book a visit, ask about products or just say hello. Fields marked "required" must be completed.</p>
+
+        <form id="contact-form" action="#" method="post" novalidate>
+
+            <fieldset>
+                <legend>Your details</legend>
+
+                <div class="field">
+                    <label for="name">Name <span class="required">(required)</span></label>
+                    <input type="text" id="name" name="name" required minlength="2" maxlength="60"
+                           autocomplete="name" placeholder="e.g. Amara Okafor"
+                           aria-describedby="name-error">
+                    <p class="error" id="name-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address <span class="required">(required)</span></label>
+                    <input type="email" id="email" name="email" required
+                           autocomplete="email" placeholder="e.g. amara@example.com"
+                           aria-describedby="email-error">
+                    <p class="error" id="email-error"></p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Your enquiry</legend>
+
+                <div class="field">
+                    <label for="service">Service <span class="required">(required)</span></label>
+                    <select id="service" name="service" required aria-describedby="service-error">
+                        <option value="">Please choose a service</option>
+                        <option value="hair">Hair</option>
+                        <option value="nails">Nails</option>
+                        <option value="makeup">Makeup</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <p class="error" id="service-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="inquiry-type">Inquiry Type <span class="required">(required)</span></label>
+                    <select id="inquiry-type" name="inquiry-type" required aria-describedby="inquiry-type-error">
+                        <option value="">Please choose an inquiry type</option>
+                        <option value="booking">Booking</option>
+                        <option value="product-recommendations">Product recommendations</option>
+                        <option value="general-questions">General questions</option>
+                    </select>
+                    <p class="error" id="inquiry-type-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="details">Additional Details <span class="required">(required)</span></label>
+                    <textarea id="details" name="details" rows="5" required minlength="10"
+                              placeholder="Tell us a little more (10 to 500 characters)"
+                              aria-describedby="details-count details-error"></textarea>
+                    <p class="count" id="details-count"></p>
+                    <p class="error" id="details-error"></p>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn">Send message</button>
+
+            <p id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Enchanted Locks. Spreading good vibes one style at a time.</p>
+        <p><a href="index.html">Back to home</a></p>
+    </footer>
+
+    <script>
+    "use strict";
+
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const details = document.getElementById("details");
+    const detailsCount = document.getElementById("details-count");
+
+    const MIN_DETAILS = 10;
+    const MAX_DETAILS = 500;
+
+    /* One validator per field. Each returns an error message, or "" if the value is fine. */
+    const validators = {
+        name(field) {
+            const value = field.value.trim();
+            if (value === "") return "Please enter your name.";
+            if (value.length < 2) return "Your name must be at least 2 characters.";
+            if (!/^[\p{L}' -]+$/u.test(value)) {
+                return "Your name can only contain letters, spaces, hyphens and apostrophes.";
+            }
+            return "";
+        },
+
+        email(field) {
+            const value = field.value.trim();
+            if (value === "") return "Please enter your email address.";
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+                return "Please enter a valid email, like name@example.com.";
+            }
+            return "";
+        },
+
+        service(field) {
+            return field.value === "" ? "Please choose a service." : "";
+        },
+
+        "inquiry-type"(field) {
+            return field.value === "" ? "Please choose an inquiry type." : "";
+        },
+
+        details(field) {
+            const length = field.value.trim().length;
+            if (length === 0) return "Please tell us a little more.";
+            if (length < MIN_DETAILS) {
+                return "Please write at least " + MIN_DETAILS + " characters (you have " + length + ").";
+            }
+            if (length > MAX_DETAILS) {
+                return "Please write fewer than " + MAX_DETAILS + " characters (you have " + length + ").";
+            }
+            return "";
+        }
+    };
+
+    /* Show or clear the error for one field. Returns true if the field is valid. */
+    function validateField(field) {
+        const message = validators[field.id](field);
+        const error = document.getElementById(field.id + "-error");
+        error.textContent = message ? "⚠ Error: " + message : "";
+        field.classList.toggle("invalid", message !== "");
+        field.setAttribute("aria-invalid", message !== "" ? "true" : "false");
+        return message === "";
+    }
+
+    function clearField(field) {
+        document.getElementById(field.id + "-error").textContent = "";
+        field.classList.remove("invalid");
+        field.removeAttribute("aria-invalid");
+    }
+
+    const fields = Array.from(form.elements).filter((el) => validators[el.id]);
+
+    /* Check a field when the user leaves it, and re-check as they fix it. */
+    fields.forEach((field) => {
+        field.addEventListener("blur", () => validateField(field));
+        ["input", "change"].forEach((eventName) => {
+            field.addEventListener(eventName, () => {
+                if (field.classList.contains("invalid")) validateField(field);
+            });
+        });
+    });
+
+    /* Live character counter for the textarea. */
+    function updateCount() {
+        detailsCount.textContent = details.value.length + " / " + MAX_DETAILS + " characters";
+    }
+    details.addEventListener("input", updateCount);
+    updateCount();
+
+    /* Check everything when the form is submitted. */
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.className = "";
+        status.textContent = "";
+
+        const invalidFields = fields.filter((field) => !validateField(field));
+
+        if (invalidFields.length > 0) {
+            status.className = "status-error";
+            status.textContent = "⚠ Error: please fix " + invalidFields.length +
+                (invalidFields.length === 1 ? " field" : " fields") + " below and try again.";
+            invalidFields[0].focus();
+            return;
+        }
+
+        const firstName = document.getElementById("name").value.trim().split(" ")[0];
+        form.reset();
+        fields.forEach(clearField);
+        updateCount();
+
+        status.className = "status-success";
+        status.textContent = "✓ Thank you, " + firstName + "! Nina will get back to you soon.";
+        status.focus();
+    });
+    </script>
+
+</body>
+</html>

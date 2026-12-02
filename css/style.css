@@ -475,7 +475,185 @@ a:focus-visible {
 .about main {
     max-width: 760px;
 }
+/* ==========================================================
+   CONTACT PAGE (body.contact)
+   Paste this into style.css ABOVE the @media blocks
+   ========================================================== */
+body.contact {
+    background:
+        radial-gradient(#f7b6d2 1.5px, transparent 1.5px) 0 0 / 24px 24px,
+        #fff0f6;
+}
 
+.contact nav {
+    background: var(--terracota);
+}
+
+.contact nav ul {
+    justify-content: center;
+}
+
+.contact nav a {
+    display: block;
+    padding: 16px 20px;
+    color: white;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.contact nav a:hover {
+    border-bottom-color: var(--gold);
+}
+
+.contact header {
+    text-align: center;
+    padding: 50px 20px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--pink) 0 14px,
+        var(--gold) 14px 28px,
+        var(--green) 28px 42px
+    );
+}
+
+.contact header h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 10px 30px;
+    font-size: 48px;
+    color: var(--magenta);
+    background: white;
+    border-radius: 12px;
+}
+
+.contact header p {
+    display: inline-block;
+    margin: 16px 0 0;
+    padding: 4px 20px;
+    font-family: "Dancing Script", cursive;
+    font-size: 25.6px;
+    color: var(--magenta);
+    background: white;
+    border-radius: 999px;
+}
+
+.contact main {
+    max-width: 640px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.contact .intro {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+}
+
+.contact form {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    border-top: 8px solid var(--pink);
+    box-shadow: 0 6px 16px rgba(142, 27, 90, 0.2);
+}
+
+.contact fieldset {
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    border: 2px dotted var(--pink);
+    border-radius: 10px;
+}
+
+.contact legend {
+    padding: 0 10px;
+    font-weight: 600;
+    color: var(--magenta);
+}
+
+.contact .field {
+    margin-bottom: 18px;
+}
+
+.contact label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.contact .required {
+    font-weight: 400;
+    font-size: 14.4px;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font: inherit;
+    color: var(--ink);
+    background: white;
+    border: 2px solid #6b6b6b;
+    border-radius: 8px;
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+    outline: 3px solid var(--magenta);
+    outline-offset: 2px;
+}
+
+/* Error state: dashed border AND a text message, not colour alone */
+.contact .invalid {
+    border: 3px dashed #b00020;
+}
+
+.contact .error {
+    margin: 6px 0 0;
+    font-weight: 600;
+    color: #b00020;
+}
+
+.contact .count {
+    margin: 4px 0 0;
+    font-size: 14.4px;
+    text-align: right;
+}
+
+.contact button.btn {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.contact #form-status:empty {
+    display: none;
+}
+
+.contact #form-status {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.contact .status-success {
+    background: #e6f5ee;
+    border: 3px solid var(--green);
+}
+
+.contact .status-error {
+    background: #fdecee;
+    border: 3px dashed #b00020;
+}
+
+.contact footer {
+    background: #006b40;
+    border-top: 8px solid var(--pink);
+}
 @media (max-width: 599px){
     nav {
         flex-direction: column;
